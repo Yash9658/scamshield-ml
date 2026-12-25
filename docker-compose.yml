@@ -1,0 +1,45 @@
+services:
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+
+  api:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      - redis
+    environment:
+      ARTIFACT_SOURCE: ${ARTIFACT_SOURCE:-local}
+      ARTIFACTS_DIR: /app/artifacts
+      S3_BUCKET: ${S3_BUCKET:-}
+      S3_PREFIX: ${S3_PREFIX:-scamshield/v1}
+      HF_REPO_ID: ${HF_REPO_ID:-}
+      HF_REVISION: ${HF_REVISION:-}
+      REDIS_URL: redis://redis:6379/0
+      REQUIRE_API_KEY: ${REQUIRE_API_KEY:-false}
+      SCAMSHIELD_API_KEY: ${SCAMSHIELD_API_KEY:-}
+      GENAI_ENABLED: ${GENAI_ENABLED:-false}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+    ports:
+      - "8000:8000"
+
+  ui:
+    image: python:3.11-slim
+    working_dir: /app
+    depends_on:
+      - api
+    environment:
+      SCAMSHIELD_API_URL: http://api:8000
+      SCAMSHIELD_API_KEY: ${SCAMSHIELD_API_KEY:-}
+    volumes:
+      - ./app:/app/app:ro
+    command: >
+      sh -c "pip install -q streamlit httpx &&
+             streamlit run app/streamlit_app.py --server.address=0.0.0.0 --server.port=8501"
+    ports:
+      - "8501:8501"

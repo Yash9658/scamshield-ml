@@ -1,0 +1,21 @@
+# Lean production serving dependencies — NO PyTorch at runtime!
+# Uses ONNX Runtime + HuggingFace tokenizers for low-RAM AWS/CPU deployment.
+
+fastapi>=0.115.0,<1.0.0
+uvicorn[standard]>=0.30.0,<1.0.0
+pydantic>=2.7.0,<3.0.0
+PyYAML>=6.0.1,<7.0.0
+numpy>=1.26.4,<2.3.0
+pandas>=2.2.0,<3.0.0
+scikit-learn>=1.5.0,<1.8.0
+joblib>=1.4.0,<2.0.0
+xgboost>=2.1.0,<3.2.0
+onnxruntime>=1.19.0,<2.0.0
+tokenizers>=0.20.0,<1.0.0
+faiss-cpu>=1.8.0,<2.0.0
+shap>=0.46.0,<1.0.0
+httpx>=0.27.0,<1.0.0
+boto3>=1.35.0,<2.0.0
+huggingface-hub>=0.25.0,<1.0.0
+redis>=5.0.0,<6.0.0
+google-genai>=1.0.0,<2.0.0

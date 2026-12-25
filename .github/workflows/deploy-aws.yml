@@ -1,0 +1,66 @@
+# Optional AWS OIDC -> Amazon ECR -> EC2 deployment workflow.
+# Uses short-lived OIDC credentials (NO hardcoded AWS access keys!).
+# Trigger manually after setting GitHub repo secrets/vars:
+#   Vars:    AWS_REGION, ECR_REPOSITORY, S3_BUCKET, S3_PREFIX
+#   Secrets: AWS_ROLE_TO_ASSUME, EC2_HOST, EC2_USER, EC2_SSH_KEY
+
+name: Deploy to AWS (ECR + EC2)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  push-ecr-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure AWS credentials via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_TO_ASSUME }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Login to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build, tag, and push Docker image to ECR
+        env:
+          REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          REPO: ${{ vars.ECR_REPOSITORY }}
+          TAG: ${{ github.sha }}
+        run: |
+          docker build -t "$REGISTRY/$REPO:$TAG" -t "$REGISTRY/$REPO:latest" .
+          docker push "$REGISTRY/$REPO:$TAG"
+          docker push "$REGISTRY/$REPO:latest"
+
+      - name: Deploy container on EC2 via SSH
+        env:
+          REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          REPO: ${{ vars.ECR_REPOSITORY }}
+          REGION: ${{ vars.AWS_REGION }}
+          S3_BUCKET: ${{ vars.S3_BUCKET }}
+          S3_PREFIX: ${{ vars.S3_PREFIX }}
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          envs: REGISTRY,REPO,REGION,S3_BUCKET,S3_PREFIX
+          script: |
+            aws ecr get-login-password --region "$REGION" | docker login --username AWS --password-stdin "$REGISTRY"
+            docker pull "$REGISTRY/$REPO:latest"
+            docker stop scamshield-api || true
+            docker rm scamshield-api || true
+            docker run -d --name scamshield-api --restart unless-stopped \
+              -p 127.0.0.1:8000:8000 \
+              -e ARTIFACT_SOURCE=s3 \
+              -e S3_BUCKET="$S3_BUCKET" \
+              -e S3_PREFIX="$S3_PREFIX" \
+              -e REQUIRE_API_KEY=true \
+              "$REGISTRY/$REPO:latest"

@@ -1,0 +1,36 @@
+# Python / virtualenvs
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets & env
+.env
+*.pem
+*.key
+kaggle.json
+.aws/
+
+# Datasets & heavy model binaries (store in S3 / HF Hub / Drive, NOT git!)
+data/raw/
+data/processed/
+artifacts/
+*.onnx
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.faiss
+*.joblib
+*.pkl
+!results/*.json
+!results/*.png
+
+# OS / editor
+.DS_Store
+.ipynb_checkpoints/
+*.bak
+logs/

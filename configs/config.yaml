@@ -1,0 +1,75 @@
+# ScamShield-ML — Single Source of Truth Configuration
+# All thresholds, model specs, and serving options live here (never hardcoded in src/).
+
+project:
+  name: "scamshield-ml"
+  version: "0.1.0"
+  seed: 42
+
+artifacts:
+  source: "local"                 # local | s3 | hf
+  local_dir: "artifacts"
+  s3_bucket: ""                   # set via S3_BUCKET env var
+  s3_prefix: "scamshield/v1"
+  hf_repo_id: ""                  # set via HF_REPO_ID env var
+  hf_revision: ""                 # pin an exact commit SHA in production (never leave unpinned!)
+  files:
+    xgb_model: "xgb_model.json"
+    logreg_baseline: "logreg_baseline.joblib"
+    scaler: "scaler.joblib"
+    thresholds: "thresholds.json"
+    embedder_onnx: "minilm_int8.onnx"
+    embedder_tokenizer: "minilm_tokenizer.json"
+    transformer_onnx: "transformer_int8.onnx"
+    transformer_tokenizer: "transformer_tokenizer.json"
+    faiss_index: "scam_templates.faiss"
+    faiss_meta: "scam_templates_meta.json"
+    shap_background: "shap_background.npy"
+
+models:
+  embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+  embedding_dim: 384
+  embedding_max_len: 128
+  transformer_model: "distilbert-base-uncased"   # swap to microsoft/deberta-v3-small in Colab if desired
+  transformer_max_len: 256
+  target_fpr: 0.01                # calibrate decision thresholds at <= 1% false-positive rate
+
+features:
+  embedding_dim: 384
+  n_tabular_features: 22          # asserted against TABULAR_FEATURE_NAMES
+  use_embeddings_in_xgb: true
+
+cascade:
+  l1_hard_block_score: 0.99
+  l2_fast_safe_cutoff: 0.10       # below this -> skip L3 transformer (confident benign)
+  l2_fast_scam_cutoff: 0.90       # above this -> skip L3 transformer (confident scam)
+  w_xgb: 0.45
+  w_transformer: 0.55
+  w_faiss_bonus: 0.15
+  final_threshold: 0.50           # overridden by calibrated thresholds.json when loaded
+  xgb_only_threshold: 0.50        # overridden by calibrated thresholds.json when loaded
+
+faiss:
+  top_k: 3
+  strong_sim_threshold: 0.84
+  soft_sim_threshold: 0.72
+
+session:
+  max_events: 25
+  ttl_seconds: 3600
+  max_sessions: 10000
+  escalation_min_hits: 2
+  escalation_boost: 0.15
+  repeat_domain_boost: 0.10
+
+genai:
+  enabled: false                  # opt-in via GEMINI_API_KEY + GENAI_ENABLED=true
+  provider: "gemini"
+  model: "gemini-2.5-flash"       # override via GEMINI_MODEL env var (e.g. gemini-3.5-flash-lite)
+  timeout_seconds: 15
+
+api:
+  max_text_len: 4000
+  rate_limit_per_minute: 60
+  require_api_key: false          # set REQUIRE_API_KEY=true in production
+  cors_origins: []
