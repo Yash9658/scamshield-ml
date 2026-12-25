@@ -21,7 +21,8 @@ _URGENCY_PATTERNS = [
 _CREDENTIAL_PATTERNS = [
     re.compile(p, re.IGNORECASE)
     for p in (
-        r"\b(verify|confirm|update|reset|unlock|validate)\s+(your\s+)?(account|password|identity|kyc|login|billing|details)\b",
+        r"\b(verify|confirm|update|reset|unlock|validate)\s+"
+        r"(your\s+)?(account|password|identity|kyc|login|billing|details)\b",
         r"\b(click|tap|follow)\s+(here|the\s+link|below|this\s+link)\b",
         r"\b(sign\s*in|log\s*in)\s+(to\s+avoid|to\s+restore|immediately)\b",
         r"\b(enter|share|send)\s+(your\s+)?(pin|cvv|otp|ssn|passcode|password|card\s+number)\b",
@@ -31,7 +32,9 @@ _CREDENTIAL_PATTERNS = [
 _BRAND_PATTERNS = [
     re.compile(p, re.IGNORECASE)
     for p in (
-        r"\b(paypal|apple\s*id|microsoft|amazon|netflix|dhl|fedex|ups|usps|irs|bank\s+of\s+america|chase|wells\s+fargo|hdfc|sbi|icici|paytm|gpay|phonepe|binance|coinbase|metamask)\b",
+        r"\b(paypal|apple\s*id|microsoft|amazon|netflix|dhl|fedex|ups|usps|irs|"
+        r"bank\s+of\s+america|chase|wells\s+fargo|hdfc|sbi|icici|paytm|gpay|"
+        r"phonepe|binance|coinbase|metamask)\b",
     )
 ]
 

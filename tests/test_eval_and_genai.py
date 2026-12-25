@@ -38,7 +38,12 @@ def test_binary_metrics_and_latency_summary():
 
 def test_genai_brief_parsing_and_llm_label_parser():
     fenced = """```json
-    {"risk_level": "HIGH", "summary": "Suspicious urgency and IP URL.", "recommended_action": "Block message.", "evidence_points": ["ip_url"]}
+    {
+        "risk_level": "HIGH",
+        "summary": "Suspicious urgency and IP URL.",
+        "recommended_action": "Block message.",
+        "evidence_points": ["ip_url"]
+    }
     ```"""
     brief = parse_analyst_brief_json(fenced)
     assert brief is not None

@@ -9,7 +9,9 @@ from urllib.parse import urlparse
 
 _URL_RE = re.compile(
     r"(?:https?://|www\.)[^\s<>\"')\]}]+|"
-    r"\b(?:[a-z0-9-]+\.)+(?:com|net|org|info|biz|co|io|xyz|top|tk|ml|ga|cf|gq|click|link|zip|mov|ru|cn|support|online|site|shop|live|vip|icu|buzz|app|me|in)\b(?:/[^\s<>\"')\]}]*)?",
+    r"\b(?:[a-z0-9-]+\.)+(?:com|net|org|info|biz|co|io|xyz|top|tk|ml|ga|cf|gq|"
+    r"click|link|zip|mov|ru|cn|support|online|site|shop|live|vip|icu|buzz|app|"
+    r"me|in)\b(?:/[^\s<>\"')\]}]*)?",
     re.IGNORECASE,
 )
 
