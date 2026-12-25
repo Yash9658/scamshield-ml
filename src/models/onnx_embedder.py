@@ -47,7 +47,8 @@ class OnnxMiniLMEmbedder:
             pooled = token_embs
         else:
             mask = np.expand_dims(attention_mask, axis=-1).astype(np.float32)
-            pooled = (token_embs * mask).sum(axis=1) / np.clip(mask.sum(axis=1), a_min=1e-9, a_max=None)
+            denom = np.clip(mask.sum(axis=1), a_min=1e-9, a_max=None)
+            pooled = (token_embs * mask).sum(axis=1) / denom
 
         norms = np.linalg.norm(pooled, axis=1, keepdims=True)
         normalized = pooled / np.clip(norms, a_min=1e-9, a_max=None)

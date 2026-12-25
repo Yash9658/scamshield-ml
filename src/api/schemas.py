@@ -8,7 +8,9 @@ from src.pipeline.genai_explainer import AnalystBrief
 
 
 class ClassifyRequest(BaseModel):
-    text: str = Field(..., min_length=1, max_length=4000, description="SMS or email text to triage.")
+    text: str = Field(
+        ..., min_length=1, max_length=4000, description="SMS or email text to triage."
+    )
     include_shap: bool = Field(default=True, description="Return top-5 SHAP feature contributions.")
     include_brief: bool = Field(
         default=False, description="Optionally attach a Gemini-grounded analyst brief."

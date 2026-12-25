@@ -61,7 +61,12 @@ def deduplicate_records(
 ) -> tuple[list[SampleRecord], dict[str, int]]:
     """Normalize, truncate to max_chars, drop empties, dups, and label conflicts."""
     by_norm: dict[str, list[tuple[str, int, str]]] = defaultdict(list)
-    stats = {"raw_rows": len(raw_rows), "empty_dropped": 0, "conflict_dropped": 0, "dups_dropped": 0}
+    stats = {
+        "raw_rows": len(raw_rows),
+        "empty_dropped": 0,
+        "conflict_dropped": 0,
+        "dups_dropped": 0,
+    }
 
     for text, label, source in raw_rows:
         norm = normalize_text(text)[:max_chars].strip()

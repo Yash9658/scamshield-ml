@@ -7,10 +7,10 @@ import pytest
 pytest.importorskip("fastapi")
 pytest.importorskip("httpx")
 
-from fastapi.testclient import TestClient
+from fastapi.testclient import TestClient  # noqa: E402
 
-from src.api.main import build_privacy_safe_log, create_app
-from src.pipeline.engine import ClassificationResult
+from src.api.main import build_privacy_safe_log, create_app  # noqa: E402
+from src.pipeline.engine import ClassificationResult  # noqa: E402
 
 
 class MockEngine:
