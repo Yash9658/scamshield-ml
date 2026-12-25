@@ -179,13 +179,24 @@ def load_uci_sms(raw_dir: Path) -> list[tuple[str, int, str]]:
     return rows
 
 
+def _raise_csv_field_limit() -> None:
+    """Raise stdlib csv field limit safely across 32/64-bit platforms."""
+    limit = sys.maxsize
+    while limit > 0:
+        try:
+            csv.field_size_limit(limit)
+            return
+        except OverflowError:
+            limit //= 10
+
+
 def parse_phishing_email_rows(
     csv_path: Path,
     max_rows: int | None = None,
     seed: int = 42,
 ) -> list[tuple[str, int, str]]:
     """Parse `zefang-liu/phishing-email-dataset` CSV rows (`Email Text`, `Email Type`)."""
-    csv.field_size_limit(min(sys.maxsize, 10_000_000))
+    _raise_csv_field_limit()
     rows: list[tuple[str, int, str]] = []
     with csv_path.open("r", encoding="utf-8", errors="replace", newline="") as fh:
         reader = csv.DictReader(fh)

@@ -58,3 +58,10 @@ def test_tabular_feature_schema_and_entropy():
     assert batch.shape == (2, 22)
     combined = combine_features(batch, None)
     assert combined.shape == (2, 22)
+
+
+def test_url_parser_handles_malformed_ipv6_bracket_url():
+    stats = analyze_urls("Broken email link http://[invalid-ipv6 and http://ok.xyz/path")
+    assert stats.url_count == 2
+    assert stats.primary_domain == "ok.xyz"
+    assert stats.has_risky_tld is True

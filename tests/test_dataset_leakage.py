@@ -81,3 +81,15 @@ def test_parse_phishing_email_rows_and_stratified_cap(tmp_path):
     capped = parse_phishing_email_rows(csv_file, max_rows=2, seed=42)
     assert len(capped) == 2
     assert sum(lbl for _, lbl, _ in capped) == 1
+
+
+def test_parse_phishing_email_rows_handles_large_field(tmp_path):
+    csv_file = tmp_path / "Phishing_Email_big.csv"
+    big_body = "urgent verify account " + ("a" * 10_500_000)
+    csv_file.write_text(
+        f'Unnamed: 0,Email Text,Email Type\n0,"{big_body}",Phishing Email\n',
+        encoding="utf-8",
+    )
+    rows = parse_phishing_email_rows(csv_file)
+    assert len(rows) == 1
+    assert rows[0][1] == 1

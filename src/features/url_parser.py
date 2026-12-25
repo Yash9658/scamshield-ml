@@ -130,8 +130,11 @@ def analyze_urls(text: str) -> UrlStats:
         if "@" in raw:
             has_at = True
 
-        parsed = urlparse(_normalize_url(raw))
-        host = (parsed.hostname or "").lower().rstrip(".")
+        try:
+            parsed = urlparse(_normalize_url(raw))
+            host = (parsed.hostname or "").lower().rstrip(".")
+        except ValueError:
+            continue
         if not host:
             continue
 
