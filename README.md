@@ -2,6 +2,15 @@
 
 **Cascade phishing & scam triage engine** combining deterministic URL/OTP rules, classical ML (`XGBoost` + `MiniLM` embeddings), a lazy **INT8 quantized `ONNX` Transformer** (`DistilBERT`), **`FAISS`** template similarity matching, **`SHAP`** feature attribution, and an optional **Gemini** zero-shot benchmark & grounded analyst brief — served via `FastAPI` with pluggable `local | s3 | hf` artifact loading and **zero PyTorch at serving time**.
 
+## Live AWS Deployment (`ap-south-1` Mumbai)
+- **API Docs (Swagger):** http://13.200.235.42/docs
+- **Health Check:** http://13.200.235.42/health (`engine_loaded: true`, `artifact_source: "s3"`, `faiss_vectors: 4979`)
+- **Stack:** `EC2 (t3.micro + 2 GB swap)` · `Nginx` reverse proxy · non-root `Docker` (`ONNX Runtime`, zero PyTorch) · private **`S3`** bucket loaded via least-privilege **`IAM` role (`ScamShieldEC2Role`, zero hardcoded AWS keys)**
+- **Verified live route latencies (smoke test):**
+  - `L1_RULES` (OTP + IP URL): `SCAM (0.99)` in **`0.52 ms`**
+  - `L2_FAST_SAFE` / `L2_FAST_SCAM` (warm): **`~7–15 ms`**
+  - `L3_CASCADE` (ambiguous invoice email rescued by `DistilBERT INT8`): `XGBoost 0.1017 → DistilBERT 0.0002 → BENIGN (0.0459)` in **`28.5 ms`**
+
 ## Architecture
 
 ```mermaid

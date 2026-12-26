@@ -7,8 +7,19 @@ import os
 import httpx
 import streamlit as st
 
-API_URL = os.environ.get("SCAMSHIELD_API_URL", "http://localhost:8000").rstrip("/")
-API_KEY = os.environ.get("SCAMSHIELD_API_KEY", "")
+def _get_setting(key: str, default: str = "") -> str:
+    """Read config from environment first, then Streamlit Cloud secrets."""
+    val = os.environ.get(key, "").strip()
+    if val:
+        return val
+    try:
+        return str(st.secrets.get(key, default)).strip()
+    except Exception:
+        return default
+
+
+API_URL = _get_setting("SCAMSHIELD_API_URL", "http://localhost:8000").rstrip("/")
+API_KEY = _get_setting("SCAMSHIELD_API_KEY", "")
 
 st.set_page_config(page_title="ScamShield-ML", page_icon="🛡️", layout="wide")
 
