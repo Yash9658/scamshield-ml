@@ -1,0 +1,8 @@
+{
+  "model_name": "distilbert-base-uncased",
+  "fp32_onnx_mb": 267.96,
+  "int8_onnx_mb": 67.38,
+  "size_reduction_pct": 74.9,
+  "val_roc_auc_int8": 0.9984,
+  "val_f1_05_int8": 0.9743
+}

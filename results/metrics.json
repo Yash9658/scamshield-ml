@@ -1,0 +1,102 @@
+{
+  "test_samples": 3240,
+  "test_positive_count": 1068,
+  "target_max_fpr": 0.01,
+  "calibrated_final_threshold": 0.5678,
+  "xgb_group_cv_f1_mean": 0.9412,
+  "xgb_group_cv_f1_std": 0.0049,
+  "ablation": {
+    "l1_rules_only": {
+      "accuracy": 0.6781,
+      "precision": 1.0,
+      "recall": 0.0234,
+      "f1": 0.0457,
+      "fpr": 0.0,
+      "confusion_matrix": {
+        "tn": 2172,
+        "fp": 0,
+        "fn": 1043,
+        "tp": 25
+      }
+    },
+    "logreg_baseline": {
+      "accuracy": 0.9373,
+      "precision": 0.9636,
+      "recall": 0.8418,
+      "f1": 0.8986,
+      "fpr": 0.0157,
+      "confusion_matrix": {
+        "tn": 2138,
+        "fp": 34,
+        "fn": 169,
+        "tp": 899
+      },
+      "roc_auc": 0.9878,
+      "pr_auc": 0.975
+    },
+    "xgboost_standalone": {
+      "accuracy": 0.9657,
+      "precision": 0.9641,
+      "recall": 0.9307,
+      "f1": 0.9471,
+      "fpr": 0.017,
+      "confusion_matrix": {
+        "tn": 2135,
+        "fp": 37,
+        "fn": 74,
+        "tp": 994
+      },
+      "roc_auc": 0.9938,
+      "pr_auc": 0.9886
+    },
+    "transformer_int8_onnx": {
+      "accuracy": 0.9849,
+      "precision": 0.9713,
+      "recall": 0.9831,
+      "f1": 0.9772,
+      "fpr": 0.0143,
+      "confusion_matrix": {
+        "tn": 2141,
+        "fp": 31,
+        "fn": 18,
+        "tp": 1050
+      },
+      "roc_auc": 0.9983,
+      "pr_auc": 0.9969,
+      "latency": {
+        "mean_ms": 111.704,
+        "p50_ms": 118.066,
+        "p95_ms": 229.508,
+        "p99_ms": 246.162
+      }
+    },
+    "full_cascade": {
+      "accuracy": 0.9861,
+      "precision": 0.9767,
+      "recall": 0.9813,
+      "f1": 0.979,
+      "fpr": 0.0115,
+      "confusion_matrix": {
+        "tn": 2147,
+        "fp": 25,
+        "fn": 20,
+        "tp": 1048
+      },
+      "roc_auc": 0.9961,
+      "pr_auc": 0.9925,
+      "latency": {
+        "mean_ms": 46.287,
+        "p50_ms": 32.261,
+        "p95_ms": 202.663,
+        "p99_ms": 288.624
+      },
+      "route_counts": {
+        "L2_FAST_SCAM": 862,
+        "L2_FAST_SAFE": 1863,
+        "L3_CASCADE": 490,
+        "L1_RULES": 25
+      },
+      "transformer_invocation_rate_pct": 15.12
+    }
+  }
+}

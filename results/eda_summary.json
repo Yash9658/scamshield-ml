@@ -1,0 +1,60 @@
+{
+  "total_rows": 22644,
+  "unique_template_groups": 19029,
+  "group_overlap": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "by_split": {
+    "train": {
+      "rows": 16041,
+      "positive_count": 4979,
+      "positive_rate": 0.3104,
+      "sources": {
+        "hf_phishing_email": 12411,
+        "uci_sms": 3630
+      }
+    },
+    "val": {
+      "rows": 3363,
+      "positive_count": 1104,
+      "positive_rate": 0.3283,
+      "sources": {
+        "hf_phishing_email": 2586,
+        "uci_sms": 777
+      }
+    },
+    "test": {
+      "rows": 3240,
+      "positive_count": 1068,
+      "positive_rate": 0.3296,
+      "sources": {
+        "hf_phishing_email": 2488,
+        "uci_sms": 752
+      }
+    }
+  },
+  "mean_features_by_class": {
+    "0": {
+      "char_len": 1032.2687,
+      "word_count": 164.8757,
+      "url_count": 0.6935,
+      "shannon_entropy": 4.3037,
+      "urgency_hits": 0.0227,
+      "credential_hits": 0.0051,
+      "phone_or_otp_hits": 0.0795,
+      "currency_count": 3.0705
+    },
+    "1": {
+      "char_len": 1125.5293,
+      "word_count": 179.9702,
+      "url_count": 0.3885,
+      "shannon_entropy": 4.3859,
+      "urgency_hits": 0.0947,
+      "credential_hits": 0.1756,
+      "phone_or_otp_hits": 0.2987,
+      "currency_count": 4.4689
+    }
+  }
+}
