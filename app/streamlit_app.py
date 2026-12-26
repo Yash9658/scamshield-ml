@@ -7,6 +7,7 @@ import os
 import httpx
 import streamlit as st
 
+
 def _get_setting(key: str, default: str = "") -> str:
     """Read config from environment first, then Streamlit Cloud secrets."""
     val = os.environ.get(key, "").strip()
