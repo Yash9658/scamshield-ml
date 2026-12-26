@@ -3,6 +3,7 @@
 **Cascade phishing & scam triage engine** combining deterministic URL/OTP rules, classical ML (`XGBoost` + `MiniLM` embeddings), a lazy **INT8 quantized `ONNX` Transformer** (`DistilBERT`), **`FAISS`** template similarity matching, **`SHAP`** feature attribution, and an optional **Gemini** zero-shot benchmark & grounded analyst brief — served via `FastAPI` with pluggable `local | s3 | hf` artifact loading and **zero PyTorch at serving time**.
 
 ## Live AWS Deployment (`ap-south-1` Mumbai)
+- **Interactive UI (Streamlit Cloud):** https://scamshield-ml-cfr9eql7mzobgrkzgupsak.streamlit.app/
 - **API Docs (Swagger):** http://13.200.235.42/docs
 - **Health Check:** http://13.200.235.42/health (`engine_loaded: true`, `artifact_source: "s3"`, `faiss_vectors: 4979`)
 - **Stack:** `EC2 (t3.micro + 2 GB swap)` · `Nginx` reverse proxy · non-root `Docker` (`ONNX Runtime`, zero PyTorch) · private **`S3`** bucket loaded via least-privilege **`IAM` role (`ScamShieldEC2Role`, zero hardcoded AWS keys)**
